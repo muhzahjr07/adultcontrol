@@ -102,7 +102,7 @@ Download prebuilt release packages and SHA-256 checksums from the [**GitHub Rele
 | Package | Target Platform | Contents |
 | :--- | :--- | :--- |
 | `riskguard-linux-x86_64-v1.0.0.tar.gz` | Linux (x86_64) | `riskguard-daemon`, `riskguard-cli`, `libriskguard_ffi.so`, `systemd` unit, token-gated uninstaller, blocklists |
-| `riskguard-browser-extension-v1.0.0.zip` | Chrome, Edge, Brave, Firefox | Manifest V3 Web Shield extension + Enterprise Managed Policy JSON templates |
+| `riskguard-browser-extension-v1.0.0.zip` | Chrome, Edge, Brave, Firefox, Opera, Opera GX | Manifest V3 Web Shield extension + Enterprise Managed Policy JSON templates |
 | `riskguard-android-v1.0.0.apk` | Android 8.0+ | Flutter Mobile UI + Kotlin `VpnService`, `AccessibilityService`, `UsageStats`, `DeviceAdminReceiver` |
 | `SHA256SUMS.txt` | All Platforms | Cryptographic SHA-256 verification checksums |
 

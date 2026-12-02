@@ -47,15 +47,25 @@ class RiskGuardAccessibilityService : AccessibilityService() {
             }
         }
 
-        // 3. Browser URL & Keyword Filtering
+        // 3. Browser URL, Domain & Keyword Filtering (Chrome, Firefox, Edge, Brave, Opera Mobile/GX/Mini/Touch)
         if (BROWSER_PACKAGES.contains(pkg)) {
             val root = rootInActiveWindow ?: return
             val urlOrText = collectScreenText(root)
-            if (urlOrText.isNotEmpty() && policyCache.containsBlockedKeyword(urlOrText)) {
+            if (urlOrText.isNotEmpty() &&
+                (policyCache.containsBlockedKeyword(urlOrText) || containsBlockedDomainToken(urlOrText))
+            ) {
                 performGlobalAction(GLOBAL_ACTION_BACK)
-                redirectToRiskGuard("keyword_blocked")
+                redirectToRiskGuard("browser_content_blocked")
             }
         }
+    }
+
+    private fun containsBlockedDomainToken(lowerText: String): Boolean {
+        val matches = DOMAIN_TOKEN_REGEX.findAll(lowerText)
+        for (m in matches) {
+            if (policyCache.isDomainBlocked(m.value)) return true
+        }
+        return false
     }
 
     override fun onInterrupt() {}
@@ -122,6 +132,9 @@ class RiskGuardAccessibilityService : AccessibilityService() {
         @Volatile
         var isServiceActive: Boolean = false
 
+        private val DOMAIN_TOKEN_REGEX =
+            Regex("""[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9-]{2,})+""")
+
         private val SETTINGS_PACKAGES = setOf(
             "com.android.settings",
             "com.android.packageinstaller",
@@ -134,7 +147,12 @@ class RiskGuardAccessibilityService : AccessibilityService() {
             "com.microsoft.emmx",
             "com.brave.browser",
             "com.sec.android.app.sbrowser",
-            "com.opera.browser"
+            "com.opera.browser",
+            "com.opera.browser.beta",
+            "com.opera.gx",
+            "com.opera.mini.native",
+            "com.opera.mini.native.beta",
+            "com.opera.touch"
         )
     }
 }

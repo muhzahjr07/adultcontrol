@@ -56,7 +56,18 @@ RiskGuard operates with defense-in-depth across Desktop (Windows, macOS, Linux) 
   4. **Device Admin** (`RiskGuardDeviceAdminReceiver`) — blocks direct app uninstallation.
 - **Enterprise MDM (Device Owner)**: On Risk Technologies managed Android devices, provision Device Owner (`dpm set-device-owner com.risktechnologies.riskguard/.RiskGuardDeviceAdminReceiver`) to also disable Safe Mode and lock uninstall at the OS kernel policy level.
 
-### iOS
-- Open `app/ios/Runner.xcworkspace` in Xcode on macOS.
-- Add Apple Developer capabilities: **Family Controls** (`com.apple.developer.family-controls`), **App Groups** (`group.com.risktechnologies.riskguard`), and **Network Extensions**.
-- `RiskGuardScreenTimeBridge.swift` integrates `FamilyControls` and `ManagedSettings` (`denyAppRemoval` & `webContent.blockedByFilter`). For non-child devices requiring strict uninstall blocking, enroll devices in Supervised MDM.
+- **iOS**:
+  - Open `app/ios/Runner.xcworkspace` in Xcode on macOS.
+  - Add Apple Developer capabilities: **Family Controls** (`com.apple.developer.family-controls`), **App Groups** (`group.com.risktechnologies.riskguard`), and **Network Extensions**.
+  - `RiskGuardScreenTimeBridge.swift` integrates `FamilyControls` and `ManagedSettings` (`denyAppRemoval` & `webContent.blockedByFilter`). For non-child devices requiring strict uninstall blocking, enroll devices in Supervised MDM.
+
+## 4. Browser Coverage (Including Opera Desktop & Opera Mobile)
+
+- **Desktop (Chrome, Edge, Brave, Firefox, Opera, Opera GX)**:
+  - System-level adult blocking, custom site rules, SafeSearch, and DoH/VPN bypass blocking are enforced by `riskguard-daemon`.
+  - Opera & Opera GX support Chromium Manifest V3 extensions — install `extensions/browser/` directly for real-time search query & DOM keyword filtering.
+  - Opera's built-in Free VPN tunnel endpoints (`sec-tunnel.com`, `opera-proxy.net`, `surfeasy.com`) are automatically blocked when **DoH / Proxy Bypass Blocking** is enabled so users cannot bypass DNS filtering.
+- **Mobile (Android & iOS — Chrome, Firefox, Edge, Brave, Samsung Internet, Opera, Opera Beta, Opera GX, Opera Mini, Opera Touch)**:
+  - `RiskGuardVpnService` blocks adult sites, custom blocklists, DoH resolvers, Opera's built-in VPN (`sec-tunnel.com`, `opera-proxy.net`), and Opera Mini's compression proxy (`opera-mini.net`).
+  - `RiskGuardAccessibilityService` explicitly monitors `com.opera.browser`, `com.opera.browser.beta`, `com.opera.gx`, `com.opera.mini.native`, `com.opera.mini.native.beta`, and `com.opera.touch` for both **domain** and **keyword** filtering as well as time schedules and daily quotas.
+

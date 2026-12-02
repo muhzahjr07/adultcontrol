@@ -888,6 +888,17 @@ mod tests {
         assert!(!doh.allowed);
         assert_eq!(doh.reason, Some(BlockReason::DohBypassBlocked));
 
+        // Opera Desktop / GX / Mobile built-in VPN & Opera Mini proxy bypass domains
+        for opera_bypass in [
+            "api.sec-tunnel.com",
+            "eu0.opera-proxy.net",
+            "global-turbo2.opera-mini.net",
+        ] {
+            let res = engine.check_site(opera_bypass, now).unwrap();
+            assert!(!res.allowed, "expected {opera_bypass} to be blocked");
+            assert_eq!(res.reason, Some(BlockReason::DohBypassBlocked));
+        }
+
         let google = engine.check_site("www.google.com", now).unwrap();
         assert!(google.allowed);
         assert_eq!(

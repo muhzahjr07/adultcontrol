@@ -113,6 +113,11 @@ void main() {
     );
     expect(whitelistErr, isNotNull);
 
+    // Opera Desktop / Mobile built-in VPN bypass endpoint blocked
+    final operaVpnRes = await controller.testSite('api.sec-tunnel.com');
+    expect(operaVpnRes.allowed, isFalse);
+    expect(operaVpnRes.reason, 'doh_bypass_blocked');
+
     // Start 24-hour cooldown with valid PIN
     final waitErr = await controller.startCooldownUnlock(
         'RiskTech2026', 'Allow example.com');

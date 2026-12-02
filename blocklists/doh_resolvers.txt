@@ -25,3 +25,8 @@ doh.dns.sb
 mask.icloud.com
 mask-h2.icloud.com
 use-application-dns.net
+# Opera Desktop / GX / Mobile Built-in VPN & Opera Mini Compression Proxy Bypass Domains
+sec-tunnel.com
+opera-proxy.net
+surfeasy.com
+opera-mini.net

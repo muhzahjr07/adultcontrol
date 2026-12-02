@@ -91,6 +91,10 @@ class RiskGuardController extends ChangeNotifier {
     'one.one.one.one',
     'dns.quad9.net',
     'dns.adguard.com',
+    'sec-tunnel.com',
+    'opera-proxy.net',
+    'surfeasy.com',
+    'opera-mini.net',
   };
 
   static const List<String> _proseSegments = [
@@ -918,7 +922,9 @@ class RiskGuardController extends ChangeNotifier {
         .first
         .split(':')
         .first;
-    if (config.dohBlockEnabled && _bundledDohResolvers.contains(cleaned)) {
+    if (config.dohBlockEnabled &&
+        _bundledDohResolvers
+            .any((d) => cleaned == d || cleaned.endsWith('.$d'))) {
       return EvaluationResult(
           allowed: false, reason: 'doh_bypass_blocked', matchedRule: cleaned);
     }

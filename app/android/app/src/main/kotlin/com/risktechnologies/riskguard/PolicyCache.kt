@@ -43,11 +43,17 @@ class PolicyCache(context: Context) {
         val domain = rawDomain.trim().lowercase().trimEnd('.')
         if (domain.isEmpty()) return false
 
-        val snap = getSnapshot() ?: return DEFAULT_ADULT_DOMAINS.any { matchesSuffix(domain, it) }
+        val snap = getSnapshot() ?: return DEFAULT_ADULT_DOMAINS.any { matchesSuffix(domain, it) } ||
+            DEFAULT_BYPASS_DOMAINS.any { matchesSuffix(domain, it) }
         val cfg = snap.optJSONObject("config")
         val adultEnabled = cfg?.optBoolean("adult_shield_enabled", true) ?: true
+        val dohBlockEnabled = cfg?.optBoolean("doh_block_enabled", true) ?: true
         val strictWhitelist = cfg?.optBoolean("strict_whitelist_mode", false) ?: false
         val whitelistOverridesAdult = cfg?.optBoolean("whitelist_overrides_adult", false) ?: false
+
+        if (dohBlockEnabled && DEFAULT_BYPASS_DOMAINS.any { matchesSuffix(domain, it) }) {
+            return true
+        }
 
         val siteRules = snap.optJSONArray("site_rules") ?: JSONArray()
         var isWhitelisted = false
@@ -216,6 +222,13 @@ class PolicyCache(context: Context) {
         )
         private val DEFAULT_ADULT_KEYWORDS = listOf(
             "porn", "porno", "pornhub", "xvideos", "xnxx", "hentai", "nsfw", "xxx"
+        )
+        private val DEFAULT_BYPASS_DOMAINS = listOf(
+            "dns.google", "cloudflare-dns.com", "mozilla.cloudflare-dns.com",
+            "one.one.one.one", "dns.quad9.net", "dns.adguard.com",
+            "mask.icloud.com", "mask-h2.icloud.com", "use-application-dns.net",
+            // Opera Desktop / GX / Mobile built-in VPN & Opera Mini proxy bypasses
+            "sec-tunnel.com", "opera-proxy.net", "surfeasy.com", "opera-mini.net"
         )
     }
 }
