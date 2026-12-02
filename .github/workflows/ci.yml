@@ -1,0 +1,50 @@
+name: RiskGuard CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  rust-core-and-daemon:
+    name: Rust Core, Daemon, CLI & FFI
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Run Rust workspace tests
+        working-directory: core
+        run: cargo test --workspace
+      - name: Build Rust release binaries
+        working-directory: core
+        run: cargo build --release --workspace
+
+  browser-extension:
+    name: Manifest V3 Browser Extension
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run Browser Extension unit tests
+        working-directory: extensions/browser
+        run: npm test
+
+  flutter-app:
+    name: Flutter Desktop & Mobile App
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - name: Get dependencies
+        working-directory: app
+        run: flutter pub get
+      - name: Analyze & Test Flutter app
+        working-directory: app
+        run: |
+          flutter analyze
+          flutter test

@@ -1,0 +1,27 @@
+# RiskGuard Public DoH / DoT Bypass Resolver Domains (Risk Technologies)
+# Blocked when DoH Bypass Prevention is active so browsers cannot bypass RiskGuard DNS.
+dns.google
+dns.google.com
+dns64.dns.google
+cloudflare-dns.com
+mozilla.cloudflare-dns.com
+one.one.one.one
+1dot1dot1dot1.cloudflare-dns.com
+dns.quad9.net
+dns9.quad9.net
+dns10.quad9.net
+dns11.quad9.net
+doh.opendns.com
+doh.familyshield.opendns.com
+dns.adguard.com
+dns.adguard-dns.com
+doh.cleanbrowsing.org
+dns.nextdns.io
+doh.mullvad.net
+dns.switch.ch
+doh.pub
+dns.alidns.com
+doh.dns.sb
+mask.icloud.com
+mask-h2.icloud.com
+use-application-dns.net

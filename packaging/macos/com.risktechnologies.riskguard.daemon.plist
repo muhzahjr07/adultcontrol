@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.risktechnologies.riskguard.daemon</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/Library/Application Support/RiskTechnologies/RiskGuard/riskguard-daemon</string>
+    <string>--data-dir</string>
+    <string>/Library/Application Support/RiskTechnologies/RiskGuard/data</string>
+    <string>--dns-bind</string>
+    <string>127.0.0.1:53</string>
+    <string>--ipc-bind</string>
+    <string>127.0.0.1:17420</string>
+  </array>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <true/>
+</dict>
+</plist>

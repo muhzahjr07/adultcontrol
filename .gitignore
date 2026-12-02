@@ -1,0 +1,36 @@
+# Rust
+core/target/
+**/*.rs.bk
+*.pdb
+
+# Flutter / Dart
+app/.dart_tool/
+app/.packages
+app/build/
+app/.flutter-plugins
+app/.flutter-plugins-dependencies
+app/linux/flutter/ephemeral/
+app/macos/Flutter/ephemeral/
+app/windows/flutter/ephemeral/
+app/android/.gradle/
+app/android/local.properties
+app/android/app/debug/
+app/android/app/profile/
+app/android/app/release/
+app/ios/Pods/
+app/ios/.symlinks/
+app/ios/Flutter/ephemeral/
+
+# Node / Browser Extension
+extensions/browser/node_modules/
+extensions/browser/dist/
+
+# Local runtime, release packages & DB files
+dist/
+dev-data/
+*.db
+*.db-shm
+*.db-wal
+*.key
+.DS_Store
+Thumbs.db

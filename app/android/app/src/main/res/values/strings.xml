@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accessibility_service_description">RiskGuard by Risk Technologies enforces app schedules, daily time limits, browser keyword blocking, and uninstall protection.</string>
+</resources>

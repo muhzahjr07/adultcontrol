@@ -1,0 +1,10 @@
+{
+  "ExtensionInstallForcelist": [
+    "RISKGUARD_CHROME_EXTENSION_ID;https://updates.risktechnologies.com/riskguard/extension/updates.xml"
+  ],
+  "DnsOverHttpsMode": "off",
+  "IncognitoModeAvailability": 1,
+  "BrowserGuestModeEnabled": false,
+  "ForceGoogleSafeSearch": true,
+  "ForceYouTubeRestrict": 2
+}

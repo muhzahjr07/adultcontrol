@@ -1,0 +1,10 @@
+{
+  "name": "riskguard-browser-extension",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "RiskGuard Web Shield Manifest V3 Extension by Risk Technologies",
+  "scripts": {
+    "test": "node --test tests/filter.test.js"
+  }
+}

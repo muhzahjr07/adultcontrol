@@ -1,0 +1,15 @@
+{
+  "policies": {
+    "DisablePrivateBrowsing": true,
+    "DNSOverHTTPS": {
+      "Enabled": false,
+      "Locked": true
+    },
+    "ExtensionSettings": {
+      "riskguard@risktechnologies.com": {
+        "installation_mode": "force_installed",
+        "install_url": "https://updates.risktechnologies.com/riskguard/firefox/riskguard-latest.xpi"
+      }
+    }
+  }
+}

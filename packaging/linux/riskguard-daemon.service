@@ -1,0 +1,17 @@
+[Unit]
+Description=RiskGuard Privileged Content & App Control Daemon (Risk Technologies)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/riskguard-daemon --data-dir /var/lib/riskguard --dns-bind 127.0.0.1:53 --upstream-dns 1.1.1.1:53 --ipc-bind 127.0.0.1:17420 --enforce-process-kill
+Restart=always
+RestartSec=2
+User=root
+Group=root
+ProtectHome=read-only
+NoNewPrivileges=false
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RiskGuard by Risk Technologies — Adult Content &amp; App Usage Control</title>
+  <meta name="description" content="Cross-platform Desktop &amp; Mobile adult content filter, time-based app/site usage control, blocklists &amp; whitelists, uninstall protection, and 24-hour wait / anti-cheat long-text typing Admin Mode." />
+  <style>
+    :root {
+      --bg: #080d1a;
+      --surface: #0f172a;
+      --card: #15223d;
+      --border: #24375e;
+      --cyan: #38bdf8;
+      --blue: #0ea5e9;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --crimson: #ef4444;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top right, #102446 0%, var(--bg) 52%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      backdrop-filter: blur(12px);
+      background: rgba(8, 13, 26, 0.85);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 68px;
+    }
+    .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 19px; color: #fff; }
+    .logo-badge {
+      font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+      padding: 3px 8px; border-radius: 6px;
+      background: rgba(56, 189, 248, 0.14); color: var(--cyan); font-weight: 700;
+    }
+    .nav-links { display: flex; gap: 22px; font-size: 14px; font-weight: 500; }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: #fff; text-decoration: none; }
+    .hero { padding: 64px 0 40px; text-align: center; }
+    .hero-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: var(--emerald); font-size: 12px; font-weight: 700; letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .hero h1 {
+      font-size: clamp(32px, 5vw, 54px);
+      line-height: 1.12; margin: 18px auto 16px; max-width: 860px;
+      letter-spacing: -0.02em;
+    }
+    .hero p { max-width: 720px; margin: 0 auto 28px; color: var(--muted); font-size: 18px; }
+    .cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-bottom: 42px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 24px; border-radius: 10px; font-weight: 700; font-size: 15px;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); text-decoration: none; }
+    .btn-primary { background: linear-gradient(135deg, var(--blue), #0284c7); color: #fff; }
+    .btn-secondary { background: var(--card); color: #fff; border: 1px solid var(--border); }
+    .hero-img {
+      width: 100%; border-radius: 18px; border: 1px solid var(--border);
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.55);
+    }
+    section { padding: 64px 0; }
+    .section-title { font-size: 30px; margin: 0 0 10px; text-align: center; }
+    .section-sub { color: var(--muted); text-align: center; max-width: 680px; margin: 0 auto 38px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 24px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 18px; color: #fff; }
+    .card p { margin: 0; color: var(--muted); font-size: 14px; }
+    .tag {
+      display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; padding: 4px 10px; border-radius: 999px; margin-bottom: 12px;
+    }
+    .tag-emerald { background: rgba(16, 185, 129, 0.16); color: var(--emerald); }
+    .tag-cyan { background: rgba(56, 189, 248, 0.16); color: var(--cyan); }
+    .tag-amber { background: rgba(245, 158, 11, 0.16); color: var(--amber); }
+    .tag-crimson { background: rgba(239, 68, 68, 0.16); color: var(--crimson); }
+    .shot-grid { display: grid; grid-template-columns: 1fr; gap: 28px; }
+    .shot-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 18px;
+    }
+    .shot-card img { width: 100%; border-radius: 10px; display: block; }
+    .shot-card h4 { margin: 14px 0 4px; font-size: 17px; }
+    .shot-card p { margin: 0; color: var(--muted); font-size: 14px; }
+    .pkg-table {
+      width: 100%; border-collapse: collapse; background: var(--card);
+      border-radius: 14px; overflow: hidden; border: 1px solid var(--border);
+    }
+    .pkg-table th, .pkg-table td {
+      text-align: left; padding: 14px 18px; border-bottom: 1px solid var(--border); font-size: 14px;
+    }
+    .pkg-table th { background: var(--surface); color: var(--cyan); font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; }
+    footer {
+      border-top: 1px solid var(--border); padding: 36px 0;
+      text-align: center; color: var(--muted); font-size: 13px;
+    }
+    @media (max-width: 720px) {
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="logo">
+        <span>🛡️ RiskGuard</span>
+        <span class="logo-badge">Risk Technologies</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#screenshots">Screenshots</a>
+        <a href="#downloads">Packages</a>
+        <a href="https://github.com/muhzahjr07/adultcontrol/blob/main/docs/ARCHITECTURE.md">Architecture</a>
+        <a href="https://github.com/muhzahjr07/adultcontrol">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="hero-pill">v1.0.0 &bull; Local-First &bull; Desktop &amp; Mobile</span>
+      <h1>Full Adult Content Control, Time Limits &amp; Tamper-Resistant Protection</h1>
+      <p>
+        Engineered for <strong>Risk Technologies</strong>, RiskGuard enforces strict adult content filtering,
+        blocklists &amp; whitelists across apps, keywords, and sites, weekly schedules &amp; daily quotas,
+        uninstall protection, and high-friction Admin Mode gated by a <strong>24-hour cooldown</strong> or
+        <strong>anti-cheat long-text typing</strong>.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/muhzahjr07/adultcontrol/releases/latest">Download v1.0.0 Packages</a>
+        <a class="btn btn-secondary" href="https://github.com/muhzahjr07/adultcontrol">View Source on GitHub</a>
+      </div>
+      <img class="hero-img" src="assets/banner.jpg" alt="RiskGuard by Risk Technologies Banner" />
+    </section>
+
+    <section id="features">
+      <h2 class="section-title">Defense-in-Depth Architecture</h2>
+      <p class="section-sub">Built with a shared Rust policy core, native OS enforcement services, Manifest V3 browser shield, and a unified Flutter console.</p>
+      <div class="grid-3">
+        <div class="card">
+          <span class="tag tag-emerald">Adult Shield</span>
+          <h3>Multi-Layer Adult Filtering</h3>
+          <p>Curated adult domain &amp; keyword packs, SafeSearch &amp; YouTube Restricted Mode CNAME redirection, DoH/DoT bypass blocking, and Aho-Corasick scanning.</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-cyan">Blocklist &amp; Whitelist</span>
+          <h3>Apps, Keywords &amp; Sites</h3>
+          <p>Exact, wildcard, and URL-prefix site rules; whole-word, substring, and regex keywords with whitelist masking; desktop &amp; mobile app rules; Strict Whitelist-Only Mode.</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-amber">Time Controls</span>
+          <h3>Schedules &amp; Daily Quotas</h3>
+          <p>Weekly day/hour windows (including cross-midnight bedtime locks) and foreground daily minute budgets protected against system-clock rollbacks.</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-amber">Admin Mode Gate</span>
+          <h3>24-Hour Cooldown Wait</h3>
+          <p>Monotonic-clock-verified 24h wait timer (configurable 1h–7d) that rejects clock fast-forwarding, allows instant cancellation, and opens a 30-min confirmation window.</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-cyan">Anti-Cheat Typing</span>
+          <h3>Long-Text Typing Challenge</h3>
+          <p>Randomized 1,000+ character prose or high-entropy verification with paste, autofill, drag-drop, and scripted burst insertion blocked in UI &amp; Rust core.</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-crimson">Uninstall Lock</span>
+          <h3>OS-Native Tamper Defense</h3>
+          <p>Privileged desktop services + HMAC-SHA256 signed 15-min Uninstall Tokens, Android Device Admin + Accessibility Settings Guard, and iOS ManagedSettings.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="screenshots">
+      <h2 class="section-title">Application Preview</h2>
+      <p class="section-sub">Unified Risk Technologies enterprise security interface across Windows, macOS, Linux, Android, and iOS.</p>
+      <div class="shot-grid">
+        <div class="shot-card">
+          <img src="assets/screenshot_dashboard.jpg" alt="RiskGuard Desktop Dashboard" />
+          <h4>Desktop Security Console &amp; Live Policy Tester</h4>
+          <p>Monitor daemon connection, Adult Shield, SafeSearch, DoH blocking, and test domains or keywords in real time.</p>
+        </div>
+        <div class="shot-card">
+          <img src="assets/screenshot_admin_gate.jpg" alt="RiskGuard Admin Gate" />
+          <h4>Admin Mode — 24-Hour Cooldown &amp; Anti-Cheat Long-Text Typing</h4>
+          <p>Weakening any rule requires passing PIN authentication plus either the tamper-proof 24-hour wait or verified manual typing.</p>
+        </div>
+        <div class="shot-card">
+          <img src="assets/screenshot_mobile.jpg" alt="RiskGuard Mobile Screens" />
+          <h4>Mobile Block/Allow Lists, Time Limits &amp; Uninstall Protection</h4>
+          <p>Native Android VPN, Accessibility Settings Guard, Usage Access quotas, Device Admin Lock, and iOS FamilyControls.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="downloads">
+      <h2 class="section-title">Release Packages (v1.0.0)</h2>
+      <p class="section-sub">All packages are published with SHA-256 verification checksums on GitHub Releases.</p>
+      <table class="pkg-table">
+        <thead>
+          <tr>
+            <th>Package</th>
+            <th>Platform</th>
+            <th>Included Components</th>
+            <th>Download</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>riskguard-linux-x86_64-v1.0.0.tar.gz</code></td>
+            <td>Linux x86_64</td>
+            <td><code>riskguard-daemon</code>, <code>riskguard-cli</code>, <code>libriskguard_ffi.so</code>, <code>systemd</code> unit, uninstaller</td>
+            <td><a href="https://github.com/muhzahjr07/adultcontrol/releases/latest">GitHub Release &rarr;</a></td>
+          </tr>
+          <tr>
+            <td><code>riskguard-browser-extension-v1.0.0.zip</code></td>
+            <td>Chrome / Edge / Firefox</td>
+            <td>Manifest V3 Web Shield extension + Enterprise Managed Policy templates</td>
+            <td><a href="https://github.com/muhzahjr07/adultcontrol/releases/latest">GitHub Release &rarr;</a></td>
+          </tr>
+          <tr>
+            <td><code>riskguard-android-v1.0.0.apk</code></td>
+            <td>Android 8.0+</td>
+            <td>Flutter Mobile App + Kotlin VPN, Accessibility, UsageStats &amp; Device Admin</td>
+            <td><a href="https://github.com/muhzahjr07/adultcontrol/releases/latest">GitHub Release &rarr;</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <strong>RiskGuard</strong> &bull; Developed for <strong>Risk Technologies</strong> &bull;
+      <a href="https://github.com/muhzahjr07/adultcontrol/blob/main/docs/USER_GUIDE.md">User Guide</a> &bull;
+      <a href="https://github.com/muhzahjr07/adultcontrol/blob/main/docs/DEPLOYMENT_AND_SECURITY.md">Deployment &amp; MDM</a> &bull;
+      <a href="https://github.com/muhzahjr07/adultcontrol/blob/main/SECURITY.md">Security Policy</a>
+    </div>
+  </footer>
+</body>
+</html>

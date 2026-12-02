@@ -1,0 +1,14 @@
+[package]
+name = "riskguard-ffi"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[lib]
+crate-type = ["rlib", "cdylib", "staticlib"]
+
+[dependencies]
+chrono.workspace = true
+riskguard-core = { path = "../riskguard-core" }
+serde_json.workspace = true

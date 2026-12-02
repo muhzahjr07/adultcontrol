@@ -1,0 +1,13 @@
+[package]
+name = "riskguard-cli"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+chrono.workspace = true
+clap.workspace = true
+hex.workspace = true
+riskguard-core = { path = "../riskguard-core" }
+serde_json.workspace = true

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>RiskGuard Shield</title>
+  <style>
+    body { width: 280px; margin: 0; padding: 16px; font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; }
+    .brand { font-size: 11px; letter-spacing: 0.12em; color: #38bdf8; text-transform: uppercase; font-weight: 700; }
+    h2 { margin: 4px 0 12px; font-size: 18px; }
+    .pill { padding: 8px 10px; border-radius: 8px; background: #1e293b; font-size: 13px; margin-bottom: 10px; }
+    .ok { color: #4ade80; font-weight: 600; }
+    .err { color: #f87171; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="brand">Risk Technologies</div>
+  <h2>RiskGuard Web Shield</h2>
+  <div class="pill" id="status">Checking daemon connection...</div>
+  <div style="font-size:12px;color:#94a3b8;">Manage blocklists, whitelists, schedules, and Admin Mode from the RiskGuard Desktop App.</div>
+  <script>
+    fetch("http://127.0.0.1:17420/health")
+      .then((r) => r.json())
+      .then(() => {
+        document.getElementById("status").innerHTML = '<span class="ok">● Active &amp; Connected to Daemon</span>';
+      })
+      .catch(() => {
+        document.getElementById("status").innerHTML = '<span class="err">● Daemon Unreachable</span>';
+      });
+  </script>
+</body>
+</html>
